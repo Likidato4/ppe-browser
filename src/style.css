@@ -1,41 +1,177 @@
 :root {
-  font-family: Arial, sans-serif;
-  color: #111;
-  background: #f6f6f6;
+  --bg: #0f172a;
+  --card: #111827;
+  --card-light: #1f2937;
+  --text: #e5e7eb;
+  --muted: #9ca3af;
+  --accent: #00e08a;
+  --danger: #ef4444;
+  --border: #374151;
+  font-family: Inter, Arial, sans-serif;
 }
 
 body {
   margin: 0;
+  background: var(--bg);
+  color: var(--text);
 }
 
-.container {
-  max-width: 960px;
+/* ===== Layout ===== */
+
+.app-shell {
+  max-width: 1200px;
   margin: 0 auto;
   padding: 24px;
 }
 
-.controls {
+/* ===== Topbar ===== */
+
+.topbar {
   display: flex;
-  gap: 12px;
-  align-items: center;
-  margin-bottom: 16px;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 24px;
 }
 
-button {
-  padding: 10px 14px;
-  border: 0;
+.eyebrow {
+  font-size: 12px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin: 0;
+}
+
+.topbar h1 {
+  margin: 4px 0 8px;
+  font-size: 28px;
+}
+
+.subtext {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+  max-width: 500px;
+}
+
+/* ===== Status ===== */
+
+.status-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.status-label {
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+
+.status-badge {
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.status-badge.idle {
+  background: #374151;
+}
+
+.status-badge.loading {
+  background: #f59e0b;
+}
+
+.status-badge.running {
+  background: var(--accent);
+  color: #062b1a;
+}
+
+.status-badge.error {
+  background: var(--danger);
+}
+
+/* ===== Grid ===== */
+
+.main-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 20px;
+}
+
+/* ===== Cards ===== */
+
+.video-card,
+.info-card {
+  background: var(--card);
+  border-radius: 12px;
+  padding: 16px;
+  border: 1px solid var(--border);
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.card-header.stacked {
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.card-header h2 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.card-header p {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* ===== Buttons ===== */
+
+.controls {
+  display: flex;
+  gap: 10px;
+}
+
+.primary-btn {
+  background: var(--accent);
+  color: #062b1a;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.secondary-btn {
+  background: #374151;
+  color: var(--text);
+  border: none;
+  padding: 8px 14px;
   border-radius: 8px;
   cursor: pointer;
 }
 
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ===== Video Stage ===== */
+
 .stage {
   position: relative;
   width: 100%;
-  max-width: 900px;
   aspect-ratio: 4 / 3;
-  background: #000;
+  background: black;
+  border-radius: 10px;
   overflow: hidden;
-  border-radius: 12px;
 }
 
 video,
@@ -46,16 +182,71 @@ canvas {
   height: 100%;
 }
 
+/* Critical for alignment */
 video {
-  object-fit: cover;
+  object-fit: contain;
+  z-index: 1;
 }
 
+canvas {
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Watermark */
+.stage-watermark {
+  position: absolute;
+  bottom: 10px;
+  right: 12px;
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.5);
+  z-index: 3;
+}
+
+/* ===== Info Panel ===== */
+
+.info-block {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  font-size: 13px;
+}
+
+.info-title {
+  color: var(--muted);
+}
+
+.info-value {
+  font-weight: 500;
+}
+
+/* ===== Log ===== */
+
 #log {
-  margin-top: 16px;
+  margin-top: 12px;
+  background: var(--card-light);
   padding: 12px;
-  background: white;
   border-radius: 8px;
-  overflow: auto;
-  max-height: 240px;
   font-size: 12px;
+  max-height: 300px;
+  overflow: auto;
+  border: 1px solid var(--border);
+}
+
+/* ===== Responsive ===== */
+
+@media (max-width: 900px) {
+  .main-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .status-panel {
+    align-items: flex-start;
+    margin-top: 10px;
+  }
+
+  .topbar {
+    flex-direction: column;
+    gap: 12px;
+  }
 }
